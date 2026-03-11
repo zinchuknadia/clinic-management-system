@@ -1,3 +1,6 @@
 spring:
   application:
     name: MedicalClinic
+
+server:
+  port: 8081
