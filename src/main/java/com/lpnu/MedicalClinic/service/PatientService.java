@@ -21,7 +21,7 @@ public class PatientService {
 
     public Patient getPatientById(int id) {
         return patientRepository.getPatientById(id)
-                .orElseThrow(() -> new PatientNotFoundException("Patient with id=" + id + " does not exist"));
+                .orElseThrow(() -> new PatientNotFoundException("Patient with id " + id + " does not exist"));
     }
 
     public Patient createPatient(Patient patient) {
@@ -30,13 +30,7 @@ public class PatientService {
 
     public Patient updatePatient(int id, Patient patient) {
         Patient updatedPatient = getPatientById(id);
-        updatedPatient.setFirstName(patient.getFirstName());
-        updatedPatient.setLastName(patient.getLastName());
-        updatedPatient.setAge(patient.getAge());
-        updatedPatient.setGender(patient.getGender());
-        updatedPatient.setPhone(patient.getPhone());
-        updatedPatient.setEmail(patient.getEmail());
-        return patientRepository.updatePatient(id, updatedPatient);
+        return patientRepository.updatePatient(id, patient);
     }
 
     public void deletePatient(int id) {

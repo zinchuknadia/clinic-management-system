@@ -3,9 +3,11 @@ package com.lpnu.MedicalClinic.model;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class Patient {
     @NotNull(message = "First name should not be empty")
     @Size(min = 1, max = 20, message = "First name should be between 1 and 20")
