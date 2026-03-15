@@ -14,7 +14,6 @@ public class Appointment {
     private int doctorId;
     private int patientId;
     private int diagnosisId;
-    private int prescriptionId;
     private int paymentId;
     private LocalDateTime dateTime;
     private String status; //TODO: make status enum
