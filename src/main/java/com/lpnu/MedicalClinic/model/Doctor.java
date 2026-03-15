@@ -20,4 +20,14 @@ public class Doctor {
     private String department;
     private Integer yearsOfExperience;
     private List<Appointment> appointments = new ArrayList<>();
+
+    public Doctor(String firstName, String lastName, String email, String phone, String specialization, String department, Integer yearsOfExperience) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.specialization = specialization;
+        this.department = department;
+        this.yearsOfExperience = yearsOfExperience;
+    }
 }
