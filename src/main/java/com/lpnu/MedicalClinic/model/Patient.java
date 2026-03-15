@@ -26,6 +26,7 @@ public class Patient {
     @Email(message = "Incorrect email format")
     private String email;
     private List<Appointment> appointments = new ArrayList<>();
+    private List<Payment> payments = new ArrayList<>();
 
     public Patient(String firstName, String lastName, int age, String gender, String phone, String email) {
         this.firstName = firstName;
