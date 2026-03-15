@@ -1,6 +1,7 @@
 package com.lpnu.MedicalClinic.exceptionHandler;
 
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -25,7 +26,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleGeneralException(Exception exception) {
-        return new ErrorResponse("Internal server error", exception.getMessage());
+    public ErrorResponse handleGeneralException(Exception exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Internal server error", exception.getMessage(), path);
     }
 }

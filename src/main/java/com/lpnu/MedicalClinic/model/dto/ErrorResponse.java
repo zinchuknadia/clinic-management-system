@@ -1,7 +1,12 @@
 package com.lpnu.MedicalClinic.model.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.sql.Timestamp;
 
+@Getter
+@Setter
 public class ErrorResponse {
     private String status;
     private String message;
@@ -13,21 +18,5 @@ public class ErrorResponse {
         this.message = message;
         this.path = path;
         this.timestamp = new Timestamp(System.currentTimeMillis());
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
     }
 }
