@@ -4,6 +4,7 @@ import com.lpnu.MedicalClinic.exceptions.PrescriptionNotFoundException;
 import com.lpnu.MedicalClinic.model.Prescription;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.PrescriptionService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,7 +50,8 @@ public class PrescriptionController {
 
     @ExceptionHandler(PrescriptionNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(PrescriptionNotFoundException exception) {
-        return new ErrorResponse("Not found", exception.getMessage());
+    public ErrorResponse handleException(PrescriptionNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
     }
 }

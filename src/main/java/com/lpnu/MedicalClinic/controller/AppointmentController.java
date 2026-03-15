@@ -4,6 +4,7 @@ import com.lpnu.MedicalClinic.exceptions.AppointmentNotFoundException;
 import com.lpnu.MedicalClinic.model.Appointment;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.AppointmentService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,7 +50,8 @@ public class AppointmentController {
 
     @ExceptionHandler(AppointmentNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(AppointmentNotFoundException exception) {
-        return new ErrorResponse("Not found", exception.getMessage());
+    public ErrorResponse handleException(AppointmentNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
     }
 }

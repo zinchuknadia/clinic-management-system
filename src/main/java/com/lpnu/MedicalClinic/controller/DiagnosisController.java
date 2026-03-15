@@ -4,6 +4,7 @@ import com.lpnu.MedicalClinic.exceptions.DiagnosisNotFoundException;
 import com.lpnu.MedicalClinic.model.Diagnosis;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.DiagnosisService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,8 +50,9 @@ public class DiagnosisController {
 
     @ExceptionHandler(DiagnosisNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(DiagnosisNotFoundException exception) {
-        return new ErrorResponse("Not found", exception.getMessage());
+    public ErrorResponse handleException(DiagnosisNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
     }
 }
 

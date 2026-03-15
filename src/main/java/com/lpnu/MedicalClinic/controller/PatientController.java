@@ -4,6 +4,7 @@ import com.lpnu.MedicalClinic.exceptions.PatientNotFoundException;
 import com.lpnu.MedicalClinic.model.Patient;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.PatientService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
@@ -54,7 +55,8 @@ public class PatientController {
 
     @ExceptionHandler(PatientNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(PatientNotFoundException exception) {
-        return new ErrorResponse("Not found", exception.getMessage());
+    public ErrorResponse handleException(PatientNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
     }
 }
