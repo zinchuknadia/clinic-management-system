@@ -1,0 +1,55 @@
+package com.lpnu.MedicalClinic.controller;
+
+import com.lpnu.MedicalClinic.exceptions.DoctorNotFoundException;
+import com.lpnu.MedicalClinic.model.Doctor;
+import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
+import com.lpnu.MedicalClinic.service.DoctorService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/doctors")
+public class DoctorController {
+    private final DoctorService doctorService;
+
+    public DoctorController(DoctorService doctorService) {
+        this.doctorService = doctorService;
+    }
+
+    @GetMapping
+    public List<Doctor> getDoctors() {
+        return doctorService.getAllDoctors();
+    }
+
+    @GetMapping("/{id}")
+    public Doctor getDoctorById(@PathVariable int id) {
+        return doctorService.getDoctorById(id);
+    }
+
+    @PostMapping
+    public ResponseEntity<Doctor> createDoctor(@RequestBody Doctor doctor) {
+        Doctor createdDoctor = doctorService.createDoctor(doctor);
+        return new ResponseEntity<>(createdDoctor, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Doctor> updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
+        Doctor updatedDoctor = doctorService.updateDoctor(id, doctor);
+        return ResponseEntity.ok(updatedDoctor);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteDoctor(@PathVariable int id) {
+        doctorService.deleteDoctor(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @ExceptionHandler(DoctorNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleException(DoctorNotFoundException exception) {
+        return new ErrorResponse("Not found", exception.getMessage());
+    }
+}
