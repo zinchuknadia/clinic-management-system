@@ -1,27 +1,22 @@
 package com.lpnu.MedicalClinic.model.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
+import java.sql.Timestamp;
+
+@Getter
+@Setter
 public class ErrorResponse {
-    private String error;
+    private String status;
     private String message;
+    private String path;
+    private Timestamp timestamp;
 
-    public ErrorResponse(String error, String message) {
-        this.error = error;
+    public ErrorResponse(String status, String message, String path) {
+        this.status = status;
         this.message = message;
-    }
-
-    public String getError() {
-        return error;
-    }
-
-    public void setError(String error) {
-        this.error = error;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
+        this.path = path;
+        this.timestamp = new Timestamp(System.currentTimeMillis());
     }
 }

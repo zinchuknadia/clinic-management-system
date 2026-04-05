@@ -1,33 +1,27 @@
 package com.lpnu.MedicalClinic.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Doctor {
-//    private Long id;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String phone;
-    private String specialization;
-    private String department;
-    private Integer yearsOfExperience;
-    private List<Appointment> appointments = new ArrayList<>();
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+    private String specialization; //enum
+    private double rating; //enum
 
-    public Doctor(String firstName, String lastName, String email, String phone, String specialization, String department, Integer yearsOfExperience) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.phone = phone;
-        this.specialization = specialization;
-        this.department = department;
-        this.yearsOfExperience = yearsOfExperience;
-    }
+    @OneToMany(mappedBy = "doctor")
+    private List<ScheduleSlot> slots;
 }
