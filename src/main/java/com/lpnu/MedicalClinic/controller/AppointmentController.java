@@ -5,6 +5,7 @@ import com.lpnu.MedicalClinic.model.Appointment;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.AppointmentService;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,12 +14,9 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/appointments")
+@RequiredArgsConstructor
 public class AppointmentController {
     private final AppointmentService appointmentService;
-
-    public AppointmentController(AppointmentService appointmentService) {
-        this.appointmentService = appointmentService;
-    }
 
     @GetMapping
     public List<Appointment> getAllAppointments() {
@@ -26,7 +24,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/{id}")
-    public Appointment getAppointmentById(@PathVariable int id) {
+    public Appointment getAppointmentById(@PathVariable Long id) {
         return appointmentService.getAppointmentById(id);
     }
 
@@ -37,13 +35,13 @@ public class AppointmentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Appointment> updateAppointment(@PathVariable int id, @RequestBody Appointment appointment) {
+    public ResponseEntity<Appointment> updateAppointment(@PathVariable Long id, @RequestBody Appointment appointment) {
         Appointment updatedAppointment = appointmentService.updateAppointment(id, appointment);
         return ResponseEntity.ok(updatedAppointment);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDiagnosis(@PathVariable int id) {
+    public ResponseEntity<Void> deleteDiagnosis(@PathVariable Long id) {
         appointmentService.deleteAppointment(id);
         return ResponseEntity.noContent().build();
     }

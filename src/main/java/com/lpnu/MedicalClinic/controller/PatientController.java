@@ -7,6 +7,7 @@ import com.lpnu.MedicalClinic.service.PatientService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -16,14 +17,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/patients")
+@RequiredArgsConstructor
 @Validated
 public class PatientController {
-
     private final PatientService patientService;
-
-    public PatientController(PatientService patientService) {
-        this.patientService = patientService;
-    }
 
     @GetMapping
     public List<Patient> getAllPatients() {
@@ -31,7 +28,7 @@ public class PatientController {
     }
 
     @GetMapping("/{id}")
-    public Patient getPatientById(@PathVariable @Min(1) int id) {
+    public Patient getPatientById(@PathVariable @Min(1) Long id) {
         return patientService.getPatientById(id);
     }
 
@@ -42,13 +39,13 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Patient> updatePatient(@PathVariable @Min(1) int id, @Valid @RequestBody Patient patient) {
+    public ResponseEntity<Patient> updatePatient(@PathVariable @Min(1) Long id, @Valid @RequestBody Patient patient) {
         Patient updatedPatient = patientService.updatePatient(id, patient);
         return ResponseEntity.ok(updatedPatient);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePatient(@PathVariable @Min(1) int id) {
+    public ResponseEntity<Void> deletePatient(@PathVariable @Min(1) Long id) {
         patientService.deletePatient(id);
         return ResponseEntity.noContent().build();
     }
