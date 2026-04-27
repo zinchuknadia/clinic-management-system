@@ -21,19 +21,21 @@ public class DoctorController {
     private final DoctorService doctorService;
 
     @GetMapping
-    public List<Doctor> getDoctors() {
-        return doctorService.getAllDoctors();
+    public List<DoctorResponseDTO> getDoctors() {
+        List<Doctor> doctors = doctorService.getAllDoctors();
+        return doctors.stream().map(doctorService::toDTO).toList();
     }
 
     @GetMapping("/{id}")
-    public Doctor getDoctorById(@PathVariable Long id) {
-        return doctorService.getDoctorById(id);
+    public DoctorResponseDTO getDoctorById(@PathVariable Long id) {
+        Doctor doctor = doctorService.getDoctorById(id);
+        return doctorService.toDTO(doctor);
     }
 
     @PostMapping
     public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorRequest) {
-        DoctorResponseDTO doctorResponse = doctorService.createDoctor(doctorRequest);
-        return new ResponseEntity<>(doctorResponse, HttpStatus.CREATED);
+        Doctor doctor = doctorService.createDoctor(doctorService.toEntity(doctorRequest));
+        return new ResponseEntity<>(doctorService.toDTO(doctor), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

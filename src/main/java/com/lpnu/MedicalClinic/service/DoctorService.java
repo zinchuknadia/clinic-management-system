@@ -4,12 +4,14 @@ import com.lpnu.MedicalClinic.exceptions.DoctorNotFoundException;
 import com.lpnu.MedicalClinic.model.Doctor;
 import com.lpnu.MedicalClinic.model.dto.DoctorRequestDTO;
 import com.lpnu.MedicalClinic.model.dto.DoctorResponseDTO;
+import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.repository.DoctorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -25,20 +27,8 @@ public class DoctorService {
                 .orElseThrow(() -> new DoctorNotFoundException("Doctor with id " + id + " does not exist"));
     }
 
-    public DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequest) {
-        Doctor doctor = new Doctor();
-        doctor.setName(doctorRequest.getName());
-        doctor.setSpecialization(doctorRequest.getSpecialization());
-        doctor.setRating(doctorRequest.getRating());
-        doctor.setSlots(new ArrayList<>());
-
-        doctorRepository.save(doctor);
-
-        return new DoctorResponseDTO(
-                doctor.getName(),
-                doctor.getSpecialization(),
-                doctor.getRating(),
-                doctor.getSlots());
+    public Doctor createDoctor(Doctor doctor) {
+        return doctorRepository.save(doctor);
     }
 
     public Doctor updateDoctor(Long id, Doctor doctor) {
@@ -50,5 +40,38 @@ public class DoctorService {
     public void deleteDoctor(Long id) {
         Doctor doctor = getDoctorById(id);
         doctorRepository.deleteById(id);
+    }
+
+    public Doctor toEntity(DoctorRequestDTO doctorRequestDTO) {
+        Doctor doctor = new Doctor();
+        doctor.setName(doctorRequestDTO.getName());
+        doctor.setSpecialization(doctorRequestDTO.getSpecialization());
+        doctor.setRating(doctorRequestDTO.getRating());
+        doctor.setSlots(new ArrayList<>());
+
+        return doctor;
+    }
+
+    public DoctorResponseDTO toDTO(Doctor doctor) {
+        DoctorResponseDTO doctorResponseDTO = new DoctorResponseDTO();
+        doctorResponseDTO.setId(doctor.getId());
+        doctorResponseDTO.setName(doctor.getName());
+        doctorResponseDTO.setSpecialization(doctor.getSpecialization());
+        doctorResponseDTO.setRating(doctor.getRating());
+
+        List<ScheduleSlotResponseDTO> slots = doctor.getSlots().stream()
+                .map(scheduleSlot -> {
+                    return new ScheduleSlotResponseDTO(
+                            scheduleSlot.getId(),
+                            scheduleSlot.getDoctor().getId(),
+                            scheduleSlot.getStartTime(),
+                            scheduleSlot.getEndTime(),
+                            scheduleSlot.isAvailable()
+                    );
+                })
+                .toList();
+        doctorResponseDTO.setSlots(slots);
+
+        return doctorResponseDTO;
     }
 }
