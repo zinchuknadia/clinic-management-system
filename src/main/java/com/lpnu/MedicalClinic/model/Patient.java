@@ -31,6 +31,4 @@ public class Patient {
 
     @Pattern(regexp = "\\+\\d{1,3}-\\d{9,15}", message = "Incorrect phone pattern")
     private String phone;
-
-    private int dailyRequestCount;
 }

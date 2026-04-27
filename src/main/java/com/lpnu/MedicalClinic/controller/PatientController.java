@@ -3,6 +3,8 @@ package com.lpnu.MedicalClinic.controller;
 import com.lpnu.MedicalClinic.exceptions.PatientNotFoundException;
 import com.lpnu.MedicalClinic.model.Patient;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
+import com.lpnu.MedicalClinic.model.dto.PatientRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.PatientResponseDTO;
 import com.lpnu.MedicalClinic.service.PatientService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -33,9 +35,9 @@ public class PatientController {
     }
 
     @PostMapping
-    public ResponseEntity<Patient> createPatient(@Valid @RequestBody Patient patient) {
-        Patient createdPatient = patientService.createPatient(patient);
-        return new ResponseEntity<>(createdPatient, HttpStatus.CREATED);
+    public ResponseEntity<PatientResponseDTO> createPatient(@Valid @RequestBody PatientRequestDTO patientRequest) {
+        PatientResponseDTO patientResponse = patientService.createPatient(patientRequest);
+        return new ResponseEntity<>(patientResponse, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

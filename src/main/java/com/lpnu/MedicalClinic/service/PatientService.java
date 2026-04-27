@@ -2,6 +2,8 @@ package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.PatientNotFoundException;
 import com.lpnu.MedicalClinic.model.Patient;
+import com.lpnu.MedicalClinic.model.dto.PatientRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.PatientResponseDTO;
 import com.lpnu.MedicalClinic.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,8 +24,21 @@ public class PatientService {
                 .orElseThrow(() -> new PatientNotFoundException("Patient with id " + id + " does not exist"));
     }
 
-    public Patient createPatient(Patient patient) {
-        return patientRepository.save(patient);
+    public PatientResponseDTO createPatient(PatientRequestDTO patientRequest) {
+        Patient patient = new Patient();
+        patient.setName(patientRequest.getName());
+        patient.setAge(patientRequest.getAge());
+        patient.setEmail(patientRequest.getEmail());
+        patient.setPhone(patientRequest.getPhone());
+
+        patientRepository.save(patient);
+
+        return new PatientResponseDTO(
+                patient.getName(),
+                patient.getAge(),
+                patient.getEmail(),
+                patient.getPhone()
+        );
     }
 
     public Patient updatePatient(Long id, Patient patient) {
