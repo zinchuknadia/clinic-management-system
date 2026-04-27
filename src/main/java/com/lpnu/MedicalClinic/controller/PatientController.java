@@ -25,19 +25,21 @@ public class PatientController {
     private final PatientService patientService;
 
     @GetMapping
-    public List<Patient> getAllPatients() {
-        return patientService.getAllPatients();
+    public List<PatientResponseDTO> getAllPatients() {
+        List<Patient> patients = patientService.getAllPatients();
+        return patients.stream().map(patientService::toDTO).toList();
     }
 
     @GetMapping("/{id}")
-    public Patient getPatientById(@PathVariable @Min(1) Long id) {
-        return patientService.getPatientById(id);
+    public PatientResponseDTO getPatientById(@PathVariable @Min(1) Long id) {
+        Patient patient = patientService.getPatientById(id);
+        return patientService.toDTO(patient);
     }
 
     @PostMapping
     public ResponseEntity<PatientResponseDTO> createPatient(@Valid @RequestBody PatientRequestDTO patientRequest) {
-        PatientResponseDTO patientResponse = patientService.createPatient(patientRequest);
-        return new ResponseEntity<>(patientResponse, HttpStatus.CREATED);
+        Patient patient = patientService.createPatient(patientService.toEntity(patientRequest));
+        return new ResponseEntity<>(patientService.toDTO(patient), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

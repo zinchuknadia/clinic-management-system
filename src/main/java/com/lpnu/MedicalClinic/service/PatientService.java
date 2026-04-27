@@ -24,21 +24,8 @@ public class PatientService {
                 .orElseThrow(() -> new PatientNotFoundException("Patient with id " + id + " does not exist"));
     }
 
-    public PatientResponseDTO createPatient(PatientRequestDTO patientRequest) {
-        Patient patient = new Patient();
-        patient.setName(patientRequest.getName());
-        patient.setAge(patientRequest.getAge());
-        patient.setEmail(patientRequest.getEmail());
-        patient.setPhone(patientRequest.getPhone());
-
-        patientRepository.save(patient);
-
-        return new PatientResponseDTO(
-                patient.getName(),
-                patient.getAge(),
-                patient.getEmail(),
-                patient.getPhone()
-        );
+    public Patient createPatient(Patient patient) {
+        return patientRepository.save(patient);
     }
 
     public Patient updatePatient(Long id, Patient patient) {
@@ -50,5 +37,24 @@ public class PatientService {
     public void deletePatient(Long id) {
         Patient deletedPatient = getPatientById(id);
         patientRepository.deleteById(id);
+    }
+
+    public Patient toEntity(PatientRequestDTO patientRequest) {
+        Patient patient = new Patient();
+        patient.setName(patientRequest.getName());
+        patient.setAge(patientRequest.getAge());
+        patient.setEmail(patientRequest.getEmail());
+        patient.setPhone(patientRequest.getPhone());
+        return patient;
+    }
+
+    public PatientResponseDTO toDTO(Patient patient) {
+        PatientResponseDTO patientResponseDTO = new PatientResponseDTO();
+        patientResponseDTO.setId(patient.getId());
+        patientResponseDTO.setName(patient.getName());
+        patientResponseDTO.setAge(patient.getAge());
+        patientResponseDTO.setEmail(patient.getEmail());
+        patientResponseDTO.setPhone(patient.getPhone());
+        return patientResponseDTO;
     }
 }
