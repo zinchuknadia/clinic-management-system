@@ -2,10 +2,13 @@ package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.DoctorNotFoundException;
 import com.lpnu.MedicalClinic.model.Doctor;
+import com.lpnu.MedicalClinic.model.dto.DoctorRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.DoctorResponseDTO;
 import com.lpnu.MedicalClinic.repository.DoctorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,8 +25,20 @@ public class DoctorService {
                 .orElseThrow(() -> new DoctorNotFoundException("Doctor with id " + id + " does not exist"));
     }
 
-    public Doctor createDoctor(Doctor doctor) {
-        return doctorRepository.save(doctor);
+    public DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequest) {
+        Doctor doctor = new Doctor();
+        doctor.setName(doctorRequest.getName());
+        doctor.setSpecialization(doctorRequest.getSpecialization());
+        doctor.setRating(doctorRequest.getRating());
+        doctor.setSlots(new ArrayList<>());
+
+        doctorRepository.save(doctor);
+
+        return new DoctorResponseDTO(
+                doctor.getName(),
+                doctor.getSpecialization(),
+                doctor.getRating(),
+                doctor.getSlots());
     }
 
     public Doctor updateDoctor(Long id, Doctor doctor) {

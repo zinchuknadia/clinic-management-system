@@ -2,6 +2,8 @@ package com.lpnu.MedicalClinic.controller;
 
 import com.lpnu.MedicalClinic.exceptions.DoctorNotFoundException;
 import com.lpnu.MedicalClinic.model.Doctor;
+import com.lpnu.MedicalClinic.model.dto.DoctorRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.DoctorResponseDTO;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.DoctorService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,9 +31,9 @@ public class DoctorController {
     }
 
     @PostMapping
-    public ResponseEntity<Doctor> createDoctor(@RequestBody Doctor doctor) {
-        Doctor createdDoctor = doctorService.createDoctor(doctor);
-        return new ResponseEntity<>(createdDoctor, HttpStatus.CREATED);
+    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorRequest) {
+        DoctorResponseDTO doctorResponse = doctorService.createDoctor(doctorRequest);
+        return new ResponseEntity<>(doctorResponse, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
