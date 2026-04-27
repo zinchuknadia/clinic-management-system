@@ -3,6 +3,8 @@ package com.lpnu.MedicalClinic.controller;
 import com.lpnu.MedicalClinic.exceptions.ScheduleSlotNotFoundException;
 import com.lpnu.MedicalClinic.model.ScheduleSlot;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
+import com.lpnu.MedicalClinic.model.dto.ScheduleSlotRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.service.ScheduleSlotService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -19,19 +21,21 @@ public class ScheduleSlotController {
     private final ScheduleSlotService scheduleSlotService;
 
     @GetMapping
-    public List<ScheduleSlot> getScheduleSlots() {
-        return scheduleSlotService.getAllScheduleSlots();
+    public List<ScheduleSlotResponseDTO> getScheduleSlots() {
+        List<ScheduleSlot> scheduleSlots = scheduleSlotService.getAllScheduleSlots();
+        return scheduleSlots.stream().map(scheduleSlotService::toDTO).toList();
     }
 
     @GetMapping("/{id}")
-    public ScheduleSlot getScheduleSlotById(@PathVariable Long id) {
-        return scheduleSlotService.getScheduleSlotById(id);
+    public ScheduleSlotResponseDTO getScheduleSlotById(@PathVariable Long id) {
+        ScheduleSlot scheduleSlot = scheduleSlotService.getScheduleSlotById(id);
+        return scheduleSlotService.toDTO(scheduleSlot);
     }
 
     @PostMapping
-    public ResponseEntity<ScheduleSlot> createScheduleSlot(@RequestBody ScheduleSlot scheduleSlot) {
-        ScheduleSlot createdScheduleSlot = scheduleSlotService.createScheduleSlot(scheduleSlot);
-        return new ResponseEntity<>(createdScheduleSlot, HttpStatus.CREATED);
+    public ResponseEntity<ScheduleSlotResponseDTO> createScheduleSlot(@RequestBody ScheduleSlotRequestDTO scheduleSlotRequest) {
+        ScheduleSlot scheduleSlot = scheduleSlotService.createScheduleSlot(scheduleSlotService.toEntity(scheduleSlotRequest));
+        return new ResponseEntity<>(scheduleSlotService.toDTO(scheduleSlot), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
