@@ -1,6 +1,8 @@
 package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.ScheduleSlotNotFoundException;
+import com.lpnu.MedicalClinic.exceptions.SlotAlreadyBookedException;
+import com.lpnu.MedicalClinic.exceptions.AppointmentNotAvailableException;
 import com.lpnu.MedicalClinic.model.Doctor;
 import com.lpnu.MedicalClinic.model.ScheduleSlot;
 import com.lpnu.MedicalClinic.model.dto.ScheduleSlotRequestDTO;
@@ -39,6 +41,17 @@ public class ScheduleSlotService {
     public void deleteScheduleSlot(Long id) {
         ScheduleSlot scheduleSlot = getScheduleSlotById(id);
         scheduleSlotRepository.deleteById(id);
+    }
+
+    public void reserve(ScheduleSlot slot) {
+        if (!slot.isAvailable()) {
+            throw new SlotAlreadyBookedException("Slot is already booked");
+        }
+        slot.setAvailable(false);
+    }
+
+    public void free(ScheduleSlot slot) {
+        slot.setAvailable(true);
     }
 
     public ScheduleSlot toEntity(ScheduleSlotRequestDTO scheduleSlotRequest) {

@@ -1,9 +1,6 @@
 package com.lpnu.MedicalClinic.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,6 +18,6 @@ public class Clinic {
     private String name;
     private String address;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
     private List<Doctor> doctors;
 }

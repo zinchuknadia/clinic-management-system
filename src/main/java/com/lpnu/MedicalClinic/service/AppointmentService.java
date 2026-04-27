@@ -2,6 +2,8 @@ package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.AppointmentNotFoundException;
 import com.lpnu.MedicalClinic.model.Appointment;
+import com.lpnu.MedicalClinic.model.AppointmentStatus;
+import com.lpnu.MedicalClinic.model.dto.AppointmentResponseDTO;
 import com.lpnu.MedicalClinic.repository.AppointmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -35,5 +37,21 @@ public class AppointmentService {
     public void deleteAppointment(Long id) {
         Appointment appointment = getAppointmentById(id);
         appointmentRepository.deleteById(id);
+    }
+
+    public long countByPatientIdAndStatus(Long patientId, AppointmentStatus appointmentStatus) {
+        return appointmentRepository.countByPatientIdAndStatus(patientId, appointmentStatus);
+    }
+
+    public AppointmentResponseDTO toDTO(Appointment appointment) {
+        AppointmentResponseDTO appointmentResponse = new AppointmentResponseDTO();
+        appointmentResponse.setId(appointment.getId());
+        appointmentResponse.setPatientId(appointment.getPatient().getId());
+        appointmentResponse.setDoctorId(appointment.getDoctor().getId());
+        appointmentResponse.setSlotId(appointment.getSlot().getId());
+        appointmentResponse.setStatus(appointment.getStatus().toString());
+        appointmentResponse.setCreatedAt(appointment.getCreatedAt());
+        appointmentResponse.setUpdatedAt(appointment.getUpdatedAt());
+        return appointmentResponse;
     }
 }

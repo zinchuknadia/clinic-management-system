@@ -1,5 +1,8 @@
 package com.lpnu.MedicalClinic.exceptionHandler;
 
+import com.lpnu.MedicalClinic.exceptions.AppointmentLimitExceededException;
+import com.lpnu.MedicalClinic.exceptions.AppointmentNotAvailableException;
+import com.lpnu.MedicalClinic.exceptions.SlotAlreadyBookedException;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -30,4 +33,13 @@ public class GlobalExceptionHandler {
         String path = request.getRequestURI();
         return new ErrorResponse("Internal server error", exception.getMessage(), path);
     }
+
+    @ExceptionHandler(AppointmentNotAvailableException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleException(AppointmentNotAvailableException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Bad request", exception.getMessage(), path);
+    }
+
+
 }

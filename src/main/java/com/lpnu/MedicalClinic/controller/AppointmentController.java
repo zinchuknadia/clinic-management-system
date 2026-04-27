@@ -2,6 +2,7 @@ package com.lpnu.MedicalClinic.controller;
 
 import com.lpnu.MedicalClinic.exceptions.AppointmentNotFoundException;
 import com.lpnu.MedicalClinic.model.Appointment;
+import com.lpnu.MedicalClinic.model.dto.AppointmentResponseDTO;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.AppointmentService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,8 +20,9 @@ public class AppointmentController {
     private final AppointmentService appointmentService;
 
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentService.getAllAppointments();
+    public List<AppointmentResponseDTO> getAllAppointments() {
+        List<Appointment> appointments = appointmentService.getAllAppointments();
+        return appointments.stream().map(appointmentService::toDTO).toList();
     }
 
     @GetMapping("/{id}")

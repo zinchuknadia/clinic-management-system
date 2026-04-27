@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -16,15 +18,21 @@ public class Appointment {
     @GeneratedValue
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Patient patient;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Doctor doctor;
 
     @OneToOne
     private ScheduleSlot slot;
 
-    private String status; // BOOKED, CANCELLED, COMPLETED
+    @Enumerated(EnumType.STRING)
+    private AppointmentStatus status; // BOOKED, CANCELLED, COMPLETED
+
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
+
+    @CreationTimestamp
     private LocalDateTime createdAt;
 }
