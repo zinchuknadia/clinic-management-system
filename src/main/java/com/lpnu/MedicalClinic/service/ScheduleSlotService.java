@@ -1,7 +1,10 @@
 package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.ScheduleSlotNotFoundException;
+import com.lpnu.MedicalClinic.model.Doctor;
 import com.lpnu.MedicalClinic.model.ScheduleSlot;
+import com.lpnu.MedicalClinic.model.dto.ScheduleSlotRequestDTO;
+import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.repository.ScheduleSlotRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,6 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ScheduleSlotService {
     private final ScheduleSlotRepository scheduleSlotRepository;
+    private final DoctorService doctorService;
 
     public List<ScheduleSlot> getAllScheduleSlots() {
         return scheduleSlotRepository.findAll();
@@ -35,5 +39,27 @@ public class ScheduleSlotService {
     public void deleteScheduleSlot(Long id) {
         ScheduleSlot scheduleSlot = getScheduleSlotById(id);
         scheduleSlotRepository.deleteById(id);
+    }
+
+    public ScheduleSlot toEntity(ScheduleSlotRequestDTO scheduleSlotRequest) {
+        Doctor doctor = doctorService.getDoctorById(scheduleSlotRequest.getDoctorId());
+
+        ScheduleSlot scheduleSlot = new ScheduleSlot();
+        scheduleSlot.setDoctor(doctor);
+        scheduleSlot.setStartTime(scheduleSlotRequest.getStartTime());
+        scheduleSlot.setEndTime(scheduleSlotRequest.getEndTime());
+        scheduleSlot.setAvailable(true);
+
+        return scheduleSlot;
+    }
+
+    public ScheduleSlotResponseDTO toDTO(ScheduleSlot scheduleSlot) {
+        ScheduleSlotResponseDTO responseDTO = new ScheduleSlotResponseDTO();
+        responseDTO.setId(scheduleSlot.getId());
+        responseDTO.setDoctorId(scheduleSlot.getDoctor().getId());
+        responseDTO.setStartTime(scheduleSlot.getStartTime());
+        responseDTO.setEndTime(scheduleSlot.getEndTime());
+        responseDTO.setAvailable(scheduleSlot.isAvailable());
+        return responseDTO;
     }
 }
