@@ -7,19 +7,20 @@ import com.lpnu.MedicalClinic.model.dto.DoctorResponseDTO;
 import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.repository.DoctorRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class DoctorService {
     private final DoctorRepository doctorRepository;
 
-    public List<Doctor> getAllDoctors() {
-        return doctorRepository.findAll();
+    public Page<Doctor> getAllDoctors(String spec, Double rating, Pageable pageable) {
+        return doctorRepository.findByFilters(spec, rating, pageable);
     }
 
     public Doctor getDoctorById(Long id) {

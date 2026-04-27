@@ -8,6 +8,8 @@ import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.service.ScheduleSlotService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,9 +23,12 @@ public class ScheduleSlotController {
     private final ScheduleSlotService scheduleSlotService;
 
     @GetMapping
-    public List<ScheduleSlotResponseDTO> getScheduleSlots() {
-        List<ScheduleSlot> scheduleSlots = scheduleSlotService.getAllScheduleSlots();
-        return scheduleSlots.stream().map(scheduleSlotService::toDTO).toList();
+    public Page<ScheduleSlotResponseDTO> getScheduleSlots(
+            @RequestParam(required = false) Long doctorId,
+            @RequestParam(required = false) boolean isAvailable,
+            Pageable pageable) {
+        Page<ScheduleSlot> scheduleSlots = scheduleSlotService.getAllScheduleSlots(doctorId, isAvailable, pageable);
+        return scheduleSlots.map(scheduleSlotService::toDTO);
     }
 
     @GetMapping("/{id}")

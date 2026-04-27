@@ -2,16 +2,17 @@ package com.lpnu.MedicalClinic.controller;
 
 import com.lpnu.MedicalClinic.exceptions.AppointmentNotFoundException;
 import com.lpnu.MedicalClinic.model.Appointment;
+import com.lpnu.MedicalClinic.model.AppointmentStatus;
 import com.lpnu.MedicalClinic.model.dto.AppointmentResponseDTO;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.AppointmentService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/appointments")
@@ -20,9 +21,14 @@ public class AppointmentController {
     private final AppointmentService appointmentService;
 
     @GetMapping
-    public List<AppointmentResponseDTO> getAllAppointments() {
-        List<Appointment> appointments = appointmentService.getAllAppointments();
-        return appointments.stream().map(appointmentService::toDTO).toList();
+    public Page<AppointmentResponseDTO> getAllAppointments(
+            @RequestParam(required = false) Long patientId,
+            @RequestParam(required = false) Long doctorId,
+            @RequestParam(required = false) AppointmentStatus status,
+            Pageable pageable
+    ) {
+        Page<Appointment> appointments = appointmentService.getAllAppointments(patientId, doctorId, status, pageable);
+        return appointments.map(appointmentService::toDTO);
     }
 
     @GetMapping("/{id}")

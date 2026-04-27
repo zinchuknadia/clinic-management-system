@@ -10,12 +10,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/patients")
@@ -25,9 +25,9 @@ public class PatientController {
     private final PatientService patientService;
 
     @GetMapping
-    public List<PatientResponseDTO> getAllPatients() {
-        List<Patient> patients = patientService.getAllPatients();
-        return patients.stream().map(patientService::toDTO).toList();
+    public Page<PatientResponseDTO> getAllPatients(Pageable pageable) {
+        Page<Patient> patients = patientService.getAllPatients(pageable);
+        return patients.map(patientService::toDTO);
     }
 
     @GetMapping("/{id}")

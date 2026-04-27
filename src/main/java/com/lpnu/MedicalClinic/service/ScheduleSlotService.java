@@ -2,16 +2,15 @@ package com.lpnu.MedicalClinic.service;
 
 import com.lpnu.MedicalClinic.exceptions.ScheduleSlotNotFoundException;
 import com.lpnu.MedicalClinic.exceptions.SlotAlreadyBookedException;
-import com.lpnu.MedicalClinic.exceptions.AppointmentNotAvailableException;
 import com.lpnu.MedicalClinic.model.Doctor;
 import com.lpnu.MedicalClinic.model.ScheduleSlot;
 import com.lpnu.MedicalClinic.model.dto.ScheduleSlotRequestDTO;
 import com.lpnu.MedicalClinic.model.dto.ScheduleSlotResponseDTO;
 import com.lpnu.MedicalClinic.repository.ScheduleSlotRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -19,8 +18,9 @@ public class ScheduleSlotService {
     private final ScheduleSlotRepository scheduleSlotRepository;
     private final DoctorService doctorService;
 
-    public List<ScheduleSlot> getAllScheduleSlots() {
-        return scheduleSlotRepository.findAll();
+    public Page<ScheduleSlot> getAllScheduleSlots(Long doctorId, boolean isAvailable, Pageable pageable) {
+        Doctor doctor = doctorService.getDoctorById(doctorId);
+        return scheduleSlotRepository.findByFilters(doctor, isAvailable, pageable);
     }
 
     public ScheduleSlot getScheduleSlotById(Long id) {

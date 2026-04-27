@@ -8,11 +8,11 @@ import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
 import com.lpnu.MedicalClinic.service.DoctorService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/doctors")
@@ -21,9 +21,12 @@ public class DoctorController {
     private final DoctorService doctorService;
 
     @GetMapping
-    public List<DoctorResponseDTO> getDoctors() {
-        List<Doctor> doctors = doctorService.getAllDoctors();
-        return doctors.stream().map(doctorService::toDTO).toList();
+    public Page<DoctorResponseDTO> getDoctors(
+            @RequestParam(required = false) String specialization,
+            @RequestParam(required = false) Double rating,
+            Pageable pageable) {
+        Page<Doctor> doctors = doctorService.getAllDoctors(specialization, rating, pageable);
+        return doctors.map(doctorService::toDTO);
     }
 
     @GetMapping("/{id}")

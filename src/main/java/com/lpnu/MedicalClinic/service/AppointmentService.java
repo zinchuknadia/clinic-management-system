@@ -3,20 +3,26 @@ package com.lpnu.MedicalClinic.service;
 import com.lpnu.MedicalClinic.exceptions.AppointmentNotFoundException;
 import com.lpnu.MedicalClinic.model.Appointment;
 import com.lpnu.MedicalClinic.model.AppointmentStatus;
+import com.lpnu.MedicalClinic.model.Doctor;
+import com.lpnu.MedicalClinic.model.Patient;
 import com.lpnu.MedicalClinic.model.dto.AppointmentResponseDTO;
 import com.lpnu.MedicalClinic.repository.AppointmentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
+    private final DoctorService doctorService;
+    private final PatientService patientService;
 
-    public List<Appointment> getAllAppointments() {
-        return appointmentRepository.findAll();
+    public Page<Appointment> getAllAppointments(Long patientId, Long doctorId, AppointmentStatus status, Pageable pageable) {
+        Patient patient = patientService.getPatientById(patientId);
+        Doctor doctor = doctorService.getDoctorById(doctorId);
+        return appointmentRepository.findByFilters(patient, doctor, status.toString(), pageable);
     }
 
     public Appointment getAppointmentById(Long id) {

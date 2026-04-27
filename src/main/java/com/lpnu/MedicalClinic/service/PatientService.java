@@ -6,17 +6,17 @@ import com.lpnu.MedicalClinic.model.dto.PatientRequestDTO;
 import com.lpnu.MedicalClinic.model.dto.PatientResponseDTO;
 import com.lpnu.MedicalClinic.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class PatientService {
     private final PatientRepository patientRepository;
 
-    public List<Patient> getAllPatients() {
-        return patientRepository.findAll();
+    public Page<Patient> getAllPatients(Pageable pageable) {
+        return patientRepository.findAll(pageable);
     }
 
     public Patient getPatientById(Long id) {
