@@ -1,5 +1,6 @@
 package com.lpnu.MedicalClinic.service;
 
+import com.lpnu.MedicalClinic.exceptions.EmailAlreadyExistsException;
 import com.lpnu.MedicalClinic.exceptions.PatientNotFoundException;
 import com.lpnu.MedicalClinic.model.Patient;
 import com.lpnu.MedicalClinic.model.dto.PatientRequestDTO;
@@ -25,6 +26,9 @@ public class PatientService {
     }
 
     public Patient createPatient(Patient patient) {
+        if(patientRepository.existsByEmail(patient.getEmail())) {
+            throw new EmailAlreadyExistsException("Patient with such email already exists");
+        }
         return patientRepository.save(patient);
     }
 

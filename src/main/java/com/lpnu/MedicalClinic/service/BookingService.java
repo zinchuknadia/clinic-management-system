@@ -56,6 +56,7 @@ public class BookingService {
         return appointmentService.createAppointment(appointment);
     }
 
+    @Transactional
     public Appointment cancelAppointment(Long appointmentId) {
         Appointment appointment = appointmentService.getAppointmentById(appointmentId);
         if (!appointment.getStatus().equals(AppointmentStatus.SCHEDULED)) {

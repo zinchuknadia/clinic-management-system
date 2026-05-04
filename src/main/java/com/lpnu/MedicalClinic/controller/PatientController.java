@@ -1,5 +1,6 @@
 package com.lpnu.MedicalClinic.controller;
 
+import com.lpnu.MedicalClinic.exceptions.EmailAlreadyExistsException;
 import com.lpnu.MedicalClinic.exceptions.PatientNotFoundException;
 import com.lpnu.MedicalClinic.model.Patient;
 import com.lpnu.MedicalClinic.model.dto.ErrorResponse;
@@ -54,10 +55,10 @@ public class PatientController {
         return ResponseEntity.noContent().build();
     }
 
-    @ExceptionHandler(PatientNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(PatientNotFoundException exception, HttpServletRequest request) {
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleException(EmailAlreadyExistsException exception, HttpServletRequest request) {
         String path = request.getRequestURI();
-        return new ErrorResponse("Not found", exception.getMessage(), path);
+        return new ErrorResponse("Bad request", exception.getMessage(), path);
     }
 }

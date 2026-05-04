@@ -54,11 +54,4 @@ public class ScheduleSlotController {
         scheduleSlotService.deleteScheduleSlot(id);
         return ResponseEntity.noContent().build();
     }
-
-    @ExceptionHandler(ScheduleSlotNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(ScheduleSlotNotFoundException exception, HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return new ErrorResponse("Not found", exception.getMessage(), path);
-    }
 }
