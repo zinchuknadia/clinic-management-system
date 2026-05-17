@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: doctor-service
+  datasource:
+    url: jdbc:h2:mem:doctorTestdb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      path: /h2-console
+      enabled: true
+server:
+  port: 8082
