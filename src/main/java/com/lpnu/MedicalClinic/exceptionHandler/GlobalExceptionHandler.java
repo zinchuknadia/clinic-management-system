@@ -6,14 +6,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@ControllerAdvice
+@RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidationExceptions(
@@ -49,6 +49,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ScheduleSlotNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handleException(ScheduleSlotNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
+    }
+
+    @ExceptionHandler(AppointmentNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleException(AppointmentNotFoundException exception, HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return new ErrorResponse("Not found", exception.getMessage(), path);
+    }
+
+    @ExceptionHandler(DoctorNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleException(DoctorNotFoundException exception, HttpServletRequest request) {
         String path = request.getRequestURI();
         return new ErrorResponse("Not found", exception.getMessage(), path);
     }

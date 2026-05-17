@@ -53,11 +53,4 @@ public class AppointmentController {
         appointmentService.deleteAppointment(id);
         return ResponseEntity.noContent().build();
     }
-
-    @ExceptionHandler(AppointmentNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(AppointmentNotFoundException exception, HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return new ErrorResponse("Not found", exception.getMessage(), path);
-    }
 }

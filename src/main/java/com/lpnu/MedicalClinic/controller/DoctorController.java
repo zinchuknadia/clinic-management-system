@@ -52,11 +52,4 @@ public class DoctorController {
         doctorService.deleteDoctor(id);
         return ResponseEntity.noContent().build();
     }
-
-    @ExceptionHandler(DoctorNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleException(DoctorNotFoundException exception, HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return new ErrorResponse("Not found", exception.getMessage(), path);
-    }
 }
